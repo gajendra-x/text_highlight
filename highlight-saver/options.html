@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>Highlight Saver - Options</title>
+    <link rel="stylesheet" href="options.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <svg viewBox="0 0 24 24"><path d="M17 3H7c-1.1 0-1.99.9-1.99 2L5 21l7-3 7 3V5c0-1.1-.9-2-2-2z"/></svg>
+            <h1>Highlight Saver Settings</h1>
+        </header>
+
+        <section class="card">
+            <h2>AI Summarization Integration</h2>
+            <p class="description">
+                Configure the provider used for summaries, simplification, and takeaways.
+                If no key is provided for the selected provider, a mock summary will be used.
+            </p>
+
+            <div class="input-group">
+                <label for="providerSelect">AI Provider</label>
+                <select id="providerSelect">
+                    <option value="groq">Groq</option>
+                    <option value="mistral">Mistral</option>
+                </select>
+            </div>
+            
+            <div class="input-group">
+                <label for="apiKey" id="apiKeyLabel">Groq API Key</label>
+                <input type="password" id="apiKey" placeholder="gsk_...">
+            </div>
+
+            <div class="input-group">
+                <label for="modelSelect">AI Model Choice</label>
+                <select id="modelSelect">
+                </select>
+                <p class="input-hint" id="modelHint">Choose a model supported by the selected provider.</p>
+            </div>
+
+            <button id="saveBtn" class="btn-primary">Save Settings</button>
+            <div id="status" class="status-message"></div>
+        </section>
+    </div>
+    <script src="options.js"></script>
+</body>
+</html>

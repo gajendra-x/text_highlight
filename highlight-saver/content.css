@@ -1,0 +1,99 @@
+/* Floating bubble styling */
+.highlight-saver-bubble {
+  position: absolute;
+  padding: 8px 18px;
+  background: rgba(30, 30, 35, 0.85); /* Darker matte base */
+  color: #f0f0f0;
+  border-radius: 40px;
+  font-size: 13px;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  font-weight: 600;
+  cursor: pointer;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.25);
+  z-index: 2147483647;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  transition: all 0.2s ease-out;
+  user-select: none;
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  line-height: 1;
+}
+
+.highlight-saver-bubble:hover, .highlight-saver-bubble:focus-visible {
+  background: rgba(40, 40, 50, 0.95);
+  border-color: rgba(255, 255, 255, 0.25);
+  transform: translateY(-1px); /* Very subtle float */
+}
+
+.highlight-saver-bubble:focus-visible {
+  outline: 2px solid var(--accent, #7c4dff);
+  outline-offset: 2px;
+}
+
+.highlight-saver-bubble svg {
+  width: 16px;
+  height: 16px;
+  fill: #7c4dff;
+}
+
+@keyframes hs-fade-in {
+  from { opacity: 0; transform: translateY(10px) scale(0.9); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+.hs-animate-in {
+  animation: hs-fade-in 0.2s forwards;
+}
+
+/* Toast Notification Styles */
+.hs-toast {
+  position: fixed;
+  bottom: 24px;
+  right: 24px;
+  background: rgba(30, 30, 35, 0.95);
+  color: #fff;
+  padding: 12px 20px;
+  border-radius: 8px;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  font-size: 14px;
+  font-weight: 500;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+  z-index: 2147483647;
+  border-left: 4px solid #7c4dff;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  transform: translateX(120%);
+  transition: transform 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+.hs-toast.hs-toast-show {
+  transform: translateX(0);
+}
+
+.hs-toast svg {
+  width: 18px;
+  height: 18px;
+  fill: #4CAF50;
+}
+
+/* Saved Text Highlight Style */
+.hs-saved-highlight {
+  background-color: rgba(124, 77, 255, 0.25);
+  border-bottom: 2px solid #7c4dff;
+  border-radius: 2px;
+  cursor: help;
+  transition: background-color 0.2s;
+}
+
+.hs-saved-highlight:hover, .hs-saved-highlight:focus-visible {
+  background-color: rgba(124, 77, 255, 0.4);
+}
+
+.hs-saved-highlight:focus-visible {
+  outline: 2px solid #7c4dff;
+  outline-offset: 1px;
+}
